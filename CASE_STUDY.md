@@ -1,9 +1,9 @@
 # Company summaries for supplier and partner screening
 
 This prototype turns a company record into a short briefing using the Gemini
-API. Five prompt versions produced 31 saved summaries across seven synthetic
-companies. The latest version is more concise and captures previously omitted
-winding-up petitions, but it still makes factual mistakes. It is a starting
+API. Six prompt versions produced 38 saved summaries across seven synthetic
+companies. The latest version uses an overview paragraph and labeled bullets
+and captures important winding-up petitions, but still makes factual mistakes. It is a starting
 point for source-assisted review, not an automated supplier approval system.
 
 ## What a good summary is for this team, and why
@@ -20,7 +20,7 @@ I used four quality dimensions:
 | Factual support | Names, roles, amounts, signs, years, trends and case statuses agree with the record. No invented explanations or outcomes. |
 | Material coverage | Retain facts likely to change the reader's next investigation: recorded winding-up status, relevant petitions, losses, negative cash flow/working capital, audit warnings and missing financials. |
 | Appropriate interpretation | A pending claim is not a confirmed debt; a claim amount is not a settlement payment; an audit opinion is not a supplier recommendation. |
-| Clarity and conciseness | Make the important facts easy to find, avoid repetition and unnecessary field lists, and aim for at most 200 words. |
+| Clarity and conciseness | Make important facts easy to scan, avoid repetition and unnecessary field lists, and preserve material context. V6 uses a short opening paragraph plus labeled bullets and a flexible 150-250-word guideline. |
 
 The coverage choices follow the screening purpose. Business activity establishes
 context; financial trends describe performance; cash flow and obligations help
@@ -35,11 +35,14 @@ petition is more useful than listing several routine case amounts. Conversely,
 a company with no financial years needs an explicit information limitation,
 not an invented performance assessment. A summary need not repeat every field.
 
-The length limit and three-paragraph format are project design choices, not
-requirements from the assessment. Accuracy and important warnings take priority
-over making a summary shorter. Some prompt versions also gave a preferred
-lower word target; these targets changed during development and were not a
-single fixed benchmark.
+V1 mixed paragraphs and bullets; V2-V5 requested three paragraphs and an upper
+target of 200 words (V1 also aimed for 150-200). After reviewing the results,
+the candidate preferred a paragraph-plus-bullets format and accepted more than
+200 words when justified. V6 implements that preference, using 150-250 words
+as a guideline rather than a pass/fail cutoff. Sparse records may need less;
+complex records may need more. These are project design choices, not assessment
+requirements. Earlier measurements are retained as history, not reclassified
+as factual failures. Actual screening users have not validated the format.
 
 Basic terminology was checked using [ICAEW's audit-report explanation](https://www.icaew.com/technical/audit-and-assurance/audit/reporting-and-completion/understanding-audit-reports),
 the [Malaysian Judiciary's civil-case guide](https://www.kehakiman.gov.my/en/procedures-civil-cases)
@@ -118,15 +121,18 @@ were written down before each respective run in `evaluation/*-plan.md`.
 Review notes and specific source evidence are in
 [evaluation/](evaluation/). Word counts use `len(summary.split())`; this counts
 whitespace-separated tokens, including Markdown tokens in earlier versions.
-The upper limit is a format check, not an accuracy score.
+The earlier 200-word upper target is reported below for historical comparison,
+not as an accuracy score or the current acceptance rule. V6 is judged on useful
+coverage and readability; its length is reported descriptively.
 
-| Version | Records | At or below 200 words | Observed result |
+| Version | Records | At or below 200 words (historical diagnostic) | Observed result |
 |---|---:|---:|---|
 | V1 | 5 | 3/5 | Mostly supported figures, but a dismissed case appeared inside a Pending section and was repeated elsewhere. |
 | V2 | 5 | 3/5 | Fixed that grouping issue but described a claim amount as an employment case's settlement amount. Also dropped useful working-capital information. |
 | V3 | 7 | 6/7 | Restored working capital and claim wording, but falsely described increasing profit as falling and merged registered/operating locations. |
 | V4 | 7 | 5/7 | Fixed those trend/location problems, but omitted the type of a pending winding-up petition and remained verbose. |
 | V5 | 7 | 7/7 | Named the petitions and shortened output, but introduced an incorrect management designation and inconsistent case counts. |
+| V6 | 7 | 4/7 | Adopted paragraph-plus-bullets and fixed those V5 errors, but introduced numeric and operating-location errors. The old word cutoff is no longer an acceptance rule. |
 
 This is not evidence that each later version is better overall. One generation
 per company/version cannot separate prompt effects from normal model variation,
@@ -152,13 +158,29 @@ debt-recovery claim, alongside four other cases. This adds up to nine. The
 source has three pending contract claims and one pending debt-recovery claim,
 for eight cases overall. V5 fixed petition coverage but regressed on counting.
 
-All five prompt/output versions and full replies are retained. A consistency
-check confirmed 31 valid, nonempty summary records, unique company IDs within
+All six prompt/output versions and full replies are retained. A consistency
+check confirmed 38 valid, nonempty summary records, unique company IDs within
 each version, matching source IDs and logged prompts, and saved text matching
 the full API replies. These checks validate the artifacts, not their meaning.
 No generated wording was silently repaired to make results look better.
 
-My conclusion is that V5 is a useful, concise prototype with known errors,
+### V6 presentation change and findings
+
+Following the candidate's feedback, V6 uses an introductory paragraph and labeled
+bullets, with a flexible 150-250-word guideline. Its seven summaries span 109-269
+words. More than 200 words is not itself a failure: material coverage and
+repetition determine whether extra length helps. The candidate's preference
+supports this design choice but is not a usability study with screening users.
+
+V6 preserves the important petitions and fixes the V5 management-title and
+case-count errors. However, it miscopies Jaya's borrowings as RM14,975,828 rather
+than RM14,975,582, and invents a claim aggregate of RM7,975,400 where the source
+amounts sum to RM6,823,500. It also infers operating locations from registered
+state fields without explicit support. The claim aggregate is unnecessary;
+even a correct sum across mixed case statuses would not establish debt owed.
+These findings are detailed in [the V6 review](evaluation/v6-review.md).
+
+My conclusion is that V6 is a useful presentation candidate with known errors,
 not a reliable unreviewed screening brief. It is submitted with its experiment
 history rather than represented as an error-free final solution. Independent
 candidate source verification and end-user usefulness validation are still

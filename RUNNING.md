@@ -1,8 +1,8 @@
-﻿# Run and inspect the company summaries
+# Run and inspect the company summaries
 
 The saved outputs can be reviewed without an API key or another generation run.
-Start with CASE_STUDY.md for the approach and findings, and evaluation/v5-review.md
-for the latest source review. V5 is a prototype with known factual errors.
+Start with CASE_STUDY.md for the approach and findings, and evaluation/v6-review.md
+for the latest source review. V6 is a prototype requiring source verification; see its review for findings.
 
 ## Setup
 
@@ -24,7 +24,7 @@ Start the provided viewer without generating any new summaries:
 uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open http://localhost:8000 and compare V1-V5 beside the source records. The two
+Open http://localhost:8000 and compare V1-V6 beside the source records. The two
 companies introduced in V3 have no V1/V2 summaries. Stop the server with Ctrl+C.
 The template's Docker alternative is `just up` / `just down` if Docker and just
 are installed. See the original README for its setup instructions.
@@ -51,17 +51,17 @@ Outputs:
 - responses/<VERSION>.jsonl: first line records the model and exact prompt;
   subsequent lines contain company IDs and full API responses, including usage metadata.
 
-V1 and V2 contain five companies each; V3-V5 contain seven each. Existing V5
-summaries are complete, so running with VERSION="v5" skips all seven API calls.
+V1 and V2 contain five companies each; V3-V6 contain seven each. Existing V6
+summaries are complete, so running with VERSION="v6" skips all seven API calls.
 To resume an interrupted run, keep VERSION, MODEL and prompt unchanged and rerun.
 The script appends missing companies and preserves completed summaries.
 
 ## Make a new experiment
 
-To rerun the V5 prompt without overwriting the saved evidence:
+To rerun the V6 prompt without overwriting the saved evidence:
 
-1. Copy prompts/v5.txt to prompts/v5-rerun.txt.
-2. Set VERSION = "v5-rerun" in generate.py.
+1. Copy prompts/v6.txt to prompts/v6-rerun.txt.
+2. Set VERSION = "v6-rerun" in generate.py.
 3. Keep MODEL and COMPANY_IDS unchanged for a comparable run.
 4. Run the generation command above and review the new output against the source.
 
@@ -78,6 +78,13 @@ model-access errors or an exhausted daily allowance.
 
 Completion checks reject absent or incomplete model replies. They do not check
 factual accuracy, material coverage or length. Those reviews are in evaluation/.
+
+## Presentation and evaluation
+
+V6 uses a short opening paragraph plus labeled Markdown bullets. Its 150-250-word
+guideline is flexible: evaluate important coverage, factual support and repetition
+rather than rejecting a summary solely for exceeding a word count. Earlier
+versions and their historical length measurements remain unchanged.
 
 ## Reproduction limits
 

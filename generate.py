@@ -10,7 +10,7 @@ from google.genai import errors
 from dotenv import load_dotenv
 
 MODEL = "gemini-3.5-flash-lite"
-VERSION = "v5"
+VERSION = "v6"
 # Set to None to process all 50 companies.
 COMPANY_IDS = {
     "SYN-000029", "SYN-000067", "SYN-000302", "SYN-000286", "SYN-000545",  # Pilot
