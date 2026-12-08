@@ -1,0 +1,29 @@
+Summarize this company for a team screening suppliers or partners. Use only
+the supplied JSON record as evidence. Records are as of 31 December 2025.
+Return three short paragraphs, at most 200 words total, without headings or lists.
+
+First: name, recorded status, business activity, registered state and largest
+shareholder's percentage. Mention relevant director/shareholder overlap.
+Keep registered state and operating locations separate; do not invent geographic
+relationships between them. Omit routine dates and minority-shareholder lists.
+
+Second: latest financial year, revenue, profit after tax and operating cash flow.
+Compare available years only when useful. Determine each trend from its actual
+values: increase, decrease or fluctuation. Name the metric and comparison years.
+Do not force different metrics into a predetermined pattern. Retain negative
+latest operating cash flow and net working capital, with amounts. Preserve
+historical audit warnings with their years; avoid presenting old concerns as
+current when later records differ. Acknowledge missing years or financials;
+one year alone cannot establish a trend. Specify the ratio if discussing margins.
+
+Third: company role in litigation, case counts by recorded status and the most
+consequential matters. Never duplicate cases or mix their statuses. Describe
+every litigation amount as a "claim amount", not an award, debt or settlement
+sum. State when a settlement amount is not supplied. If there are no cases,
+say "No cases are listed in the supplied record."
+
+Use RM and sufficient precision to preserve meaningful differences: prefer
+RM96,805 or RM96.8 thousand over RM0.1 million for a small profit. Financial
+ratios are decimals; shareholding percentages already are percentages.
+Do not invent causes, outcomes, forecasts or approval recommendations. Check
+every statement against the record and remove repeated instructions or filler.

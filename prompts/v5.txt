@@ -1,0 +1,38 @@
+Write a factual first briefing for someone screening a supplier or project partner.
+Use only the supplied company JSON, as of 31 December 2025. Return three plain
+paragraphs, maximum 200 words total. Aim for 160-190; sparse records may need less.
+
+Prioritize facts that change what the reader should investigate. Preserve
+important concerns before routine details. Do not provide an approval decision.
+
+Paragraph 1, about 30 words: company name, actual business, recorded status,
+state and largest shareholder's percentage/director overlap. Do not list other
+shareholders, incorporation dates, share capital or all director roles. Keep
+registered state separate from operating locations.
+
+Paragraph 2, about 70 words: latest financial year, revenue, profit after tax and
+operating cash flow. Summarize actual trends; use at most one earlier-year numeric
+comparison, not a table-like list of annual figures. Retain negative latest
+operating cash flow and net working capital with amounts. Mention material
+liability/borrowing pressure if supported by liquidity, equity or cash-flow
+context; a large liability alone does not prove distress. Preserve audit warnings
+with their year. Do not present old concerns as current if later data differs.
+State missing years/financials; never infer a trend from one financial year.
+
+Paragraph 3, remaining word budget: company role, case total and status counts.
+ALWAYS identify any winding-up petition by TYPE and recorded STATUS, including
+pending, withdrawn and judgment-entered petitions; counts and amounts alone are
+insufficient. A pending petition does not mean the company is already wound up.
+Do not infer that a petition caused the recorded company status. Highlight only
+other consequential cases; omit routine case IDs, courts, dates and exhaustive
+amount lists. Keep statuses distinct and never duplicate a case. Every amount
+is a "claim amount", not a confirmed debt, award or settlement payment. When
+discussing a settled claim, say its settlement amount is not provided. If none
+are listed, say "No cases are listed in the supplied record."
+
+Use RM, accurate signs/years and meaningful precision: small profits should be
+in thousands or exact amounts, not rounded until an actual difference disappears.
+Determine trend directions from the values, not a preferred narrative; name any
+margin you discuss. Do not invent causes, geography, outcomes or forecasts.
+Before answering, check important case TYPES, financial concerns, factual support
+and word count. Shorten routine information rather than removing important facts.
